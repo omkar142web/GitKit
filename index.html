@@ -574,192 +574,510 @@ footer {
 // ======================================
 
 const defaultSections = [
-
     {
-        id: "setup",
-        title: "Setup & Configuration",
-        description: "Use these commands once when setting up Git on a new machine.",
-        commands: [
+        "id": "setup",
+        "title": "Setup & Configuration",
+        "description": "Use these commands when setting up Git on a new machine.",
+        "commands": [
             {
-                command: 'git config --global user.name "Your Name"',
-                description: "Sets the name attached to your commits."
+                "command": "git config --global user.name \"Your Name\"",
+                "description": "Sets the name attached to your commits."
             },
             {
-                command: 'git config --global user.email "you@example.com"',
-                description: "Sets the email attached to your commits."
+                "command": "git config --global user.email \"you@example.com\"",
+                "description": "Sets the email attached to your commits."
             },
             {
-                command: "git config --list",
-                description: "Displays all your current Git settings."
+                "command": "git config --list",
+                "description": "Displays all your current Git settings."
+            },
+            {
+                "command": "git config --global init.defaultBranch main",
+                "description": "Sets the default branch name to \"main\"."
+            },
+            {
+                "command": "git config --global core.editor \"code --wait\"",
+                "description": "Sets VS Code as the default Git editor."
+            },
+            {
+                "command": "git --version",
+                "description": "Displays the installed Git version."
             }
         ]
     },
-
     {
-        id: "starting",
-        title: "Starting & Cloning Repositories",
-        description: "",
-        commands: [
+        "id": "starting",
+        "title": "Starting & Cloning Repositories",
+        "description": "Create a repository or download an existing one.",
+        "commands": [
             {
-                command: "git init",
-                description: "Turns your current folder into a new local Git repository."
+                "command": "git init",
+                "description": "Initializes a new Git repository in the current folder."
             },
             {
-                command: "git clone <url>",
-                description: "Downloads an existing remote repository onto your computer."
+                "command": "git clone <url>",
+                "description": "Downloads an existing remote repository onto your computer."
+            },
+            {
+                "command": "git clone <url> <folder-name>",
+                "description": "Clones a repository into a folder with a custom name."
+            },
+            {
+                "command": "git clone --depth 1 <url>",
+                "description": "Clones only the latest commit history."
             }
         ]
     },
-
     {
-        id: "workflow",
-        title: "Daily Workflow (Staging & Committing)",
-        description: "",
-        commands: [
+        "id": "workflow",
+        "title": "Daily Workflow (Staging & Committing)",
+        "description": "These are the commands you'll use most frequently while working on projects.",
+        "commands": [
             {
-                command: "git status",
-                description: "Shows which files are modified, staged, or untracked."
+                "command": "git status",
+                "description": "Shows which files are modified, staged, or untracked."
             },
             {
-                command: "git add <file>",
-                description: "Stages a specific file for your next commit."
+                "command": "git add <file>",
+                "description": "Stages a specific file for your next commit."
             },
             {
-                command: "git add .",
-                description: "Stages all changed and new files in your current directory."
+                "command": "git add .",
+                "description": "Stages all changed and new files in the current directory."
             },
             {
-                command: 'git commit -m "Commit message"',
-                description: "Saves a snapshot of your staged changes."
+                "command": "git add -A",
+                "description": "Stages all changes, including additions and deletions across the repository."
             },
             {
-                command: "git diff",
-                description: "Shows line-by-line changes that have not been staged."
+                "command": "git commit -m \"Commit message\"",
+                "description": "Saves a snapshot of your staged changes."
+            },
+            {
+                "command": "git commit -am \"Commit message\"",
+                "description": "Stages modifications to tracked files and commits them; does not include new untracked files."
+            },
+            {
+                "command": "git commit --amend",
+                "description": "Modifies the previous commit."
+            },
+            {
+                "command": "git diff",
+                "description": "Shows unstaged changes line by line."
+            },
+            {
+                "command": "git diff --staged",
+                "description": "Shows changes that are staged for the next commit."
+            },
+            {
+                "command": "git log",
+                "description": "Displays the commit history."
+            },
+            {
+                "command": "git log --oneline",
+                "description": "Displays a compact commit history."
             }
         ]
     },
-
     {
-        id: "branching",
-        title: "Branching & Merging",
-        description: "Branches let you work on new features safely without breaking the main codebase.",
-        commands: [
+        "id": "branching",
+        "title": "Branching & Merging",
+        "description": "Use branches to work on different features without affecting the main codebase.",
+        "commands": [
             {
-                command: "git branch",
-                description: "Lists all local branches."
+                "command": "git branch",
+                "description": "Lists all local branches."
             },
             {
-                command: "git branch <branch-name>",
-                description: "Creates a new branch."
+                "command": "git branch <branch-name>",
+                "description": "Creates a new branch."
             },
             {
-                command: "git checkout <branch-name>",
-                description: "Switches to an existing branch."
+                "command": "git switch <branch-name>",
+                "description": "Switches to an existing branch."
             },
             {
-                command: "git switch <branch-name>",
-                description: "Modern alternative for switching branches."
+                "command": "git switch -c <branch-name>",
+                "description": "Creates and switches to a new branch."
             },
             {
-                command: "git checkout -b <branch-name>",
-                description: "Creates and switches to a new branch."
+                "command": "git checkout <branch-name>",
+                "description": "Switches to an existing branch (older alternative to git switch)."
             },
             {
-                command: "git switch -c <branch-name>",
-                description: "Modern alternative for creating and switching branches."
+                "command": "git checkout -b <branch-name>",
+                "description": "Creates and switches to a new branch."
             },
             {
-                command: "git merge <branch-name>",
-                description: "Combines changes from another branch into your current branch."
+                "command": "git merge <branch-name>",
+                "description": "Merges the specified branch into your current branch."
             },
             {
-                command: "git branch -d <branch-name>",
-                description: "Deletes a branch after it has been merged."
+                "command": "git branch -d <branch-name>",
+                "description": "Deletes a merged local branch."
+            },
+            {
+                "command": "git branch -D <branch-name>",
+                "description": "Force-deletes a local branch, even if it hasn't been merged."
+            },
+            {
+                "command": "git branch -a",
+                "description": "Lists all local and remote-tracking branches."
             }
         ]
     },
-
     {
-        id: "remote",
-        title: "Syncing with Remote Repositories",
-        description: "",
-        commands: [
+        "id": "remote",
+        "title": "Remote Repositories (GitHub)",
+        "description": "Connect your local repository to GitHub or another remote server.",
+        "commands": [
             {
-                command: "git remote -v",
-                description: "Lists remote repository URLs."
+                "command": "git remote -v",
+                "description": "Displays the configured remote repositories."
             },
             {
-                command: "git pull",
-                description: "Downloads and integrates the latest remote changes."
+                "command": "git remote add origin <url>",
+                "description": "Connects your local repository to a remote repository."
             },
             {
-                command: "git push",
-                description: "Uploads your local commits to the remote repository."
+                "command": "git remote remove origin",
+                "description": "Removes the remote named \"origin\"."
             },
             {
-                command: "git push -u origin <branch-name>",
-                description: "Pushes a new local branch and sets its upstream."
+                "command": "git remote rename origin upstream",
+                "description": "Renames a remote."
             },
             {
-                command: "git fetch",
-                description: "Downloads remote changes without automatically merging them."
+                "command": "git fetch",
+                "description": "Downloads remote updates without merging them into your current branch."
+            },
+            {
+                "command": "git pull",
+                "description": "Downloads and integrates changes from the remote repository."
+            },
+            {
+                "command": "git pull origin main",
+                "description": "Pulls changes from the remote main branch."
+            },
+            {
+                "command": "git push",
+                "description": "Uploads your local commits to the remote repository."
+            },
+            {
+                "command": "git push -u origin main",
+                "description": "Pushes the main branch and sets its upstream tracking branch."
+            },
+            {
+                "command": "git push origin <branch-name>",
+                "description": "Pushes a specific branch to the remote repository."
+            },
+            {
+                "command": "git push --all origin",
+                "description": "Pushes all local branches to the remote."
             }
         ]
     },
-
     {
-        id: "history",
-        title: "Inspecting History",
-        description: "",
-        commands: [
+        "id": "undo",
+        "title": "Undoing Changes & Fixing Mistakes",
+        "description": "Recover from mistakes and correct your work. Be especially careful with destructive commands.",
+        "commands": [
             {
-                command: "git log",
-                description: "Shows detailed commit history."
+                "command": "git restore <file>",
+                "description": "Discards unstaged changes in a specific file."
             },
             {
-                command: "git log --oneline",
-                description: "Displays a compact, one-line-per-commit history."
+                "command": "git restore .",
+                "description": "Discards all unstaged changes in the current directory."
             },
             {
-                command: "git show <commit-hash>",
-                description: "Displays changes made in a specific commit."
-            }
-        ]
-    },
-
-    {
-        id: "undo",
-        title: "Undoing Mistakes & Temporary Saving",
-        description: "",
-        commands: [
-            {
-                command: "git restore <file>",
-                description: "Discards unstaged changes in a file."
+                "command": "git restore --staged <file>",
+                "description": "Removes a file from staging without deleting its changes."
             },
             {
-                command: "git restore --staged <file>",
-                description: "Unstages a file while keeping your edits."
+                "command": "git reset HEAD~1",
+                "description": "Removes the latest commit but keeps its changes unstaged."
             },
             {
-                command: "git reset --soft HEAD~1",
-                description: "Undoes the last commit but keeps changes staged."
+                "command": "git reset --soft HEAD~1",
+                "description": "Removes the latest commit but keeps its changes staged."
             },
             {
-                command: "git reset --hard HEAD~1",
-                description: "Resets the last commit and discards associated changes."
+                "command": "git reset --hard HEAD~1",
+                "description": "Removes the latest commit and discards its changes. Use carefully."
             },
             {
-                command: "git stash",
-                description: "Temporarily saves uncommitted changes."
+                "command": "git revert <commit-id>",
+                "description": "Creates a new commit that reverses the changes of a previous commit."
             },
             {
-                command: "git stash pop",
-                description: "Reapplies stashed changes and removes them from the stash."
+                "command": "git clean -n",
+                "description": "Previews which untracked files would be deleted."
+            },
+            {
+                "command": "git clean -f",
+                "description": "Permanently deletes untracked files."
             }
         ],
-        warning: "Warning: git reset --hard can permanently discard uncommitted work. Use it carefully."
+        "warning": "Warning: git reset --hard and git clean -f can permanently discard work. Use them carefully."
+    },
+    {
+        "id": "stash",
+        "title": "Stashing Changes",
+        "description": "Temporarily save unfinished work without committing it.",
+        "commands": [
+            {
+                "command": "git stash",
+                "description": "Temporarily saves your tracked file changes."
+            },
+            {
+                "command": "git stash -u",
+                "description": "Stashes changes, including untracked files."
+            },
+            {
+                "command": "git stash list",
+                "description": "Displays all saved stashes."
+            },
+            {
+                "command": "git stash pop",
+                "description": "Applies the latest stash and removes it from the stash list."
+            },
+            {
+                "command": "git stash apply",
+                "description": "Applies the latest stash without removing it."
+            },
+            {
+                "command": "git stash apply stash@{1}",
+                "description": "Applies a specific stash."
+            },
+            {
+                "command": "git stash drop",
+                "description": "Deletes the latest stash."
+            },
+            {
+                "command": "git stash clear",
+                "description": "Deletes all saved stashes."
+            }
+        ]
+    },
+    {
+        "id": "history",
+        "title": "Inspecting Commit History & Changes",
+        "description": "Investigate your project's commit history and compare changes.",
+        "commands": [
+            {
+                "command": "git show",
+                "description": "Displays details of the latest commit."
+            },
+            {
+                "command": "git show <commit-id>",
+                "description": "Displays details of a specific commit."
+            },
+            {
+                "command": "git log --graph --oneline --all",
+                "description": "Displays commit history as a branch graph."
+            },
+            {
+                "command": "git log -p",
+                "description": "Displays commit history along with code changes."
+            },
+            {
+                "command": "git blame <file>",
+                "description": "Shows who last modified each line of a file."
+            },
+            {
+                "command": "git diff <branch1> <branch2>",
+                "description": "Compares two branches."
+            },
+            {
+                "command": "git shortlog -sn",
+                "description": "Shows the number of commits made by each contributor."
+            }
+        ]
+    },
+    {
+        "id": "tags",
+        "title": "Tags & Releases",
+        "description": "Mark important versions of your project.",
+        "commands": [
+            {
+                "command": "git tag",
+                "description": "Lists all available tags."
+            },
+            {
+                "command": "git tag <tag-name>",
+                "description": "Creates a lightweight tag."
+            },
+            {
+                "command": "git tag -a v1.0 -m \"Version 1.0\"",
+                "description": "Creates an annotated tag."
+            },
+            {
+                "command": "git show <tag-name>",
+                "description": "Displays information about a tag."
+            },
+            {
+                "command": "git push origin <tag-name>",
+                "description": "Pushes a specific tag to the remote repository."
+            },
+            {
+                "command": "git push origin --tags",
+                "description": "Pushes all local tags to the remote repository."
+            },
+            {
+                "command": "git tag -d <tag-name>",
+                "description": "Deletes a local tag."
+            }
+        ]
+    },
+    {
+        "id": "advanced",
+        "title": "Cherry-Picking & Advanced Branch Operations",
+        "description": "Useful when working with multiple branches and selective commits.",
+        "commands": [
+            {
+                "command": "git cherry-pick <commit-id>",
+                "description": "Applies a specific commit to your current branch."
+            },
+            {
+                "command": "git rebase <branch-name>",
+                "description": "Reapplies your current branch's commits on top of another branch."
+            },
+            {
+                "command": "git rebase -i HEAD~3",
+                "description": "Interactively edits the last three commits."
+            },
+            {
+                "command": "git rebase --continue",
+                "description": "Continues a rebase after resolving conflicts."
+            },
+            {
+                "command": "git rebase --abort",
+                "description": "Cancels the current rebase."
+            },
+            {
+                "command": "git merge --abort",
+                "description": "Aborts an ongoing merge."
+            },
+            {
+                "command": "git reflog",
+                "description": "Shows the history of where HEAD and branch references have pointed."
+            }
+        ]
+    },
+    {
+        "id": "files",
+        "title": "Git Ignore & File Management",
+        "description": "Manage files that Git should or should not track.",
+        "commands": [
+            {
+                "command": "git rm <file>",
+                "description": "Removes a tracked file from the repository and working directory."
+            },
+            {
+                "command": "git rm --cached <file>",
+                "description": "Stops tracking a file but keeps it on your computer."
+            },
+            {
+                "command": "git mv <old-name> <new-name>",
+                "description": "Renames or moves a tracked file."
+            },
+            {
+                "command": "git check-ignore -v <file>",
+                "description": "Shows which .gitignore rule is ignoring a file."
+            },
+            {
+                "command": "git ls-files",
+                "description": "Lists files currently tracked by Git."
+            }
+        ]
+    },
+    {
+        "id": "maintenance",
+        "title": "Troubleshooting & Maintenance",
+        "description": "Diagnose repository problems and perform maintenance.",
+        "commands": [
+            {
+                "command": "git fsck",
+                "description": "Checks the integrity of the Git repository."
+            },
+            {
+                "command": "git gc",
+                "description": "Performs repository cleanup and optimization."
+            },
+            {
+                "command": "git remote show origin",
+                "description": "Displays detailed information about a remote repository."
+            },
+            {
+                "command": "git ls-remote origin",
+                "description": "Lists references available on a remote repository."
+            },
+            {
+                "command": "git help <command>",
+                "description": "Opens help documentation for a specific Git command."
+            },
+            {
+                "command": "git help -a",
+                "description": "Lists all available Git commands."
+            }
+        ]
+    },
+    {
+        "id": "quick-reference",
+        "title": "Most Important Commands to Remember",
+        "description": "A quick reference to the commands used in everyday development.",
+        "commands": [
+            {
+                "command": "git status",
+                "description": "Check changes."
+            },
+            {
+                "command": "git add .",
+                "description": "Stage changes."
+            },
+            {
+                "command": "git commit -m \"msg\"",
+                "description": "Commit changes."
+            },
+            {
+                "command": "git push",
+                "description": "Upload changes."
+            },
+            {
+                "command": "git pull",
+                "description": "Download and integrate changes."
+            },
+            {
+                "command": "git clone <url>",
+                "description": "Clone a repository."
+            },
+            {
+                "command": "git switch -c <branch>",
+                "description": "Create and switch to a branch."
+            },
+            {
+                "command": "git merge <branch>",
+                "description": "Merge a branch."
+            },
+            {
+                "command": "git log --oneline",
+                "description": "View commit history."
+            },
+            {
+                "command": "git stash",
+                "description": "Temporarily save work."
+            },
+            {
+                "command": "git restore <file>",
+                "description": "Discard unstaged changes."
+            },
+            {
+                "command": "git revert <commit>",
+                "description": "Reverse a commit."
+            }
+        ]
     }
-
 ];
 
 
@@ -767,11 +1085,12 @@ const defaultSections = [
 // LOAD DATA FROM LOCAL STORAGE
 // ======================================
 
-const STORAGE_KEY = "gitCheatSheetData";
+const STORAGE_KEY = "gitCheatSheetData_v2";
+const LEGACY_STORAGE_KEY = "gitCheatSheetData";
 
 function loadData() {
     try {
-        const saved = localStorage.getItem(STORAGE_KEY);
+        const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
 
         if (saved) {
             const parsed = JSON.parse(saved);
@@ -790,7 +1109,20 @@ function loadData() {
                     )
                 )
             ) {
-                return parsed;
+                // Preserve existing custom sections and commands while adding the expanded defaults.
+                const merged = JSON.parse(JSON.stringify(defaultSections));
+                parsed.forEach(savedSection => {
+                    const target = merged.find(section => section.id === savedSection.id);
+                    if (target) {
+                        const existingCommands = new Set(target.commands.map(item => item.command));
+                        savedSection.commands.forEach(item => {
+                            if (!existingCommands.has(item.command)) target.commands.push(item);
+                        });
+                    } else {
+                        merged.push(savedSection);
+                    }
+                });
+                return merged;
             }
         }
     } catch (error) {
