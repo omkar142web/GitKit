@@ -1,0 +1,1060 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Git Commands Cheat Sheet</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface-hover: #1c232d;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #f0883e;
+    --code: #79c0ff;
+    --danger: #f85149;
+    --warning-bg: #2d2515;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+/* Header */
+
+header {
+    background: linear-gradient(135deg, #161b22, #1c2636);
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+    padding: 55px 20px;
+}
+
+header h1 {
+    font-size: 34px;
+    margin-bottom: 10px;
+    color: white;
+}
+
+header p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* Container */
+
+.container {
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+/* Manager */
+
+.manager {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 28px;
+    overflow: hidden;
+}
+
+.manager summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 15px 19px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.manager summary::-webkit-details-marker {
+    display: none;
+}
+
+.manager summary:hover {
+    background: var(--surface-hover);
+}
+
+.manager-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.manager-title span {
+    color: var(--accent);
+    font-size: 17px;
+}
+
+.manager-hint {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: normal;
+}
+
+.manager-content {
+    border-top: 1px solid var(--border);
+    padding: 20px;
+}
+
+.manager-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.form-group h3 {
+    font-size: 14px;
+    margin-bottom: 13px;
+    color: var(--text);
+}
+
+.form-group label {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px 12px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    outline: none;
+    font-size: 13px;
+    margin-bottom: 12px;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--accent);
+}
+
+.form-group input::placeholder {
+    color: #6e7681;
+}
+
+.add-btn {
+    background: var(--accent);
+    color: #17120e;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 15px;
+    font-weight: bold;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.add-btn:hover {
+    background: #ff9b54;
+}
+
+.form-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 22px 0;
+}
+
+.manager-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+}
+
+.manager-footer small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.clear-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--danger);
+    border-radius: 5px;
+    padding: 7px 10px;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.clear-btn:hover {
+    background: #2d1717;
+}
+
+/* Sections */
+
+.section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    margin-bottom: 22px;
+    padding: 26px;
+    border-radius: 12px;
+    transition: border-color 0.2s ease;
+}
+
+.section:hover {
+    border-color: #484f58;
+}
+
+.section h2 {
+    color: var(--accent);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.section p {
+    color: var(--muted);
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+/* Commands */
+
+.command {
+    background: #0d1117;
+    border: 1px solid #30363d;
+    border-left: 3px solid var(--accent);
+    padding: 13px 16px;
+    margin: 13px 0;
+    border-radius: 7px;
+    position: relative;
+    transition: 0.2s;
+}
+
+.command:hover {
+    background: var(--surface-hover);
+    border-color: #484f58;
+    border-left-color: var(--accent);
+}
+
+.command code {
+    display: block;
+    color: var(--code);
+    font-weight: 600;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+    margin-bottom: 5px;
+    font-family: Consolas, "Courier New", monospace;
+}
+
+.command span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.delete-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: transparent;
+    color: #6e7681;
+    border: none;
+    cursor: pointer;
+    font-size: 17px;
+    padding: 2px 6px;
+    opacity: 0;
+    transition: 0.2s;
+}
+
+.command:hover .delete-btn {
+    opacity: 1;
+}
+
+.delete-btn:hover {
+    color: var(--danger);
+}
+
+/* Section Actions */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.section-heading h2 {
+    flex: 1;
+}
+
+.delete-section {
+    background: transparent;
+    color: #6e7681;
+    border: 1px solid var(--border);
+    padding: 5px 9px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.delete-section:hover {
+    color: var(--danger);
+    border-color: var(--danger);
+}
+
+/* Warning */
+
+.warning {
+    background: var(--warning-bg);
+    border: 1px solid #5c461b;
+    border-left: 4px solid #d29922;
+    padding: 14px;
+    margin-top: 18px;
+    border-radius: 7px;
+    color: #e3b341;
+    font-size: 14px;
+}
+
+/* Empty state */
+
+.empty-state {
+    color: var(--muted);
+    font-size: 13px;
+    padding: 10px 0;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    background: #161b22;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    padding: 24px;
+    margin-top: 45px;
+    font-size: 13px;
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #30363d;
+    border-radius: 10px;
+}
+
+/* Responsive */
+
+@media(max-width: 600px) {
+    header {
+        padding: 40px 15px;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    .container {
+        padding: 0 14px;
+        margin: 22px auto;
+    }
+
+    .section {
+        padding: 18px;
+    }
+
+    .section h2 {
+        font-size: 17px;
+    }
+
+    .manager-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .command code {
+        font-size: 13px;
+        padding-right: 15px;
+    }
+
+    .delete-btn {
+        opacity: 1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Git Commands Cheat Sheet</h1>
+    <p>Essential Git commands for your everyday development workflow</p>
+</header>
+
+<div class="container">
+
+    <!-- MANAGEMENT PANEL -->
+
+    <details class="manager">
+        <summary>
+            <div class="manager-title">
+                <span>⚙</span>
+                Manage Cheat Sheet
+            </div>
+            <span class="manager-hint">Add sections & commands +</span>
+        </summary>
+
+        <div class="manager-content">
+
+            <div class="manager-grid">
+
+                <!-- ADD SECTION -->
+
+                <div class="form-group">
+                    <h3>01 / Add New Section</h3>
+
+                    <form id="sectionForm">
+                        <label for="sectionTitle">Section Title</label>
+                        <input
+                            type="text"
+                            id="sectionTitle"
+                            placeholder="e.g. Git Advanced Commands"
+                            required
+                        >
+
+                        <button class="add-btn" type="submit">
+                            + Create Section
+                        </button>
+                    </form>
+                </div>
+
+                <!-- ADD COMMAND -->
+
+                <div class="form-group">
+                    <h3>02 / Add New Command</h3>
+
+                    <form id="commandForm">
+
+                        <label for="sectionSelect">
+                            Select Section
+                        </label>
+
+                        <select id="sectionSelect" required>
+                            <option value="">Choose a section</option>
+                        </select>
+
+                        <label for="commandInput">Command</label>
+                        <input
+                            type="text"
+                            id="commandInput"
+                            placeholder="e.g. git status"
+                            required
+                        >
+
+                        <label for="descriptionInput">Description</label>
+                        <input
+                            type="text"
+                            id="descriptionInput"
+                            placeholder="What does this command do?"
+                            required
+                        >
+
+                        <button class="add-btn" type="submit">
+                            + Add Command
+                        </button>
+
+                    </form>
+                </div>
+
+            </div>
+
+            <div class="manager-footer">
+                <small id="saveStatus">Changes are saved automatically.</small>
+
+                <button class="clear-btn" id="resetBtn" type="button">
+                    Reset Cheat Sheet
+                </button>
+            </div>
+
+        </div>
+    </details>
+
+    <!-- CHEAT SHEET CONTENT -->
+
+    <main id="cheatSheet"></main>
+
+</div>
+
+<footer>
+    <p>Git Commands Cheat Sheet | Learn Git • Practice • Build</p>
+</footer>
+
+<script>
+
+// ======================================
+// INITIAL CHEAT SHEET DATA
+// ======================================
+
+const defaultSections = [
+
+    {
+        id: "setup",
+        title: "Setup & Configuration",
+        description: "Use these commands once when setting up Git on a new machine.",
+        commands: [
+            {
+                command: 'git config --global user.name "Your Name"',
+                description: "Sets the name attached to your commits."
+            },
+            {
+                command: 'git config --global user.email "you@example.com"',
+                description: "Sets the email attached to your commits."
+            },
+            {
+                command: "git config --list",
+                description: "Displays all your current Git settings."
+            }
+        ]
+    },
+
+    {
+        id: "starting",
+        title: "Starting & Cloning Repositories",
+        description: "",
+        commands: [
+            {
+                command: "git init",
+                description: "Turns your current folder into a new local Git repository."
+            },
+            {
+                command: "git clone <url>",
+                description: "Downloads an existing remote repository onto your computer."
+            }
+        ]
+    },
+
+    {
+        id: "workflow",
+        title: "Daily Workflow (Staging & Committing)",
+        description: "",
+        commands: [
+            {
+                command: "git status",
+                description: "Shows which files are modified, staged, or untracked."
+            },
+            {
+                command: "git add <file>",
+                description: "Stages a specific file for your next commit."
+            },
+            {
+                command: "git add .",
+                description: "Stages all changed and new files in your current directory."
+            },
+            {
+                command: 'git commit -m "Commit message"',
+                description: "Saves a snapshot of your staged changes."
+            },
+            {
+                command: "git diff",
+                description: "Shows line-by-line changes that have not been staged."
+            }
+        ]
+    },
+
+    {
+        id: "branching",
+        title: "Branching & Merging",
+        description: "Branches let you work on new features safely without breaking the main codebase.",
+        commands: [
+            {
+                command: "git branch",
+                description: "Lists all local branches."
+            },
+            {
+                command: "git branch <branch-name>",
+                description: "Creates a new branch."
+            },
+            {
+                command: "git checkout <branch-name>",
+                description: "Switches to an existing branch."
+            },
+            {
+                command: "git switch <branch-name>",
+                description: "Modern alternative for switching branches."
+            },
+            {
+                command: "git checkout -b <branch-name>",
+                description: "Creates and switches to a new branch."
+            },
+            {
+                command: "git switch -c <branch-name>",
+                description: "Modern alternative for creating and switching branches."
+            },
+            {
+                command: "git merge <branch-name>",
+                description: "Combines changes from another branch into your current branch."
+            },
+            {
+                command: "git branch -d <branch-name>",
+                description: "Deletes a branch after it has been merged."
+            }
+        ]
+    },
+
+    {
+        id: "remote",
+        title: "Syncing with Remote Repositories",
+        description: "",
+        commands: [
+            {
+                command: "git remote -v",
+                description: "Lists remote repository URLs."
+            },
+            {
+                command: "git pull",
+                description: "Downloads and integrates the latest remote changes."
+            },
+            {
+                command: "git push",
+                description: "Uploads your local commits to the remote repository."
+            },
+            {
+                command: "git push -u origin <branch-name>",
+                description: "Pushes a new local branch and sets its upstream."
+            },
+            {
+                command: "git fetch",
+                description: "Downloads remote changes without automatically merging them."
+            }
+        ]
+    },
+
+    {
+        id: "history",
+        title: "Inspecting History",
+        description: "",
+        commands: [
+            {
+                command: "git log",
+                description: "Shows detailed commit history."
+            },
+            {
+                command: "git log --oneline",
+                description: "Displays a compact, one-line-per-commit history."
+            },
+            {
+                command: "git show <commit-hash>",
+                description: "Displays changes made in a specific commit."
+            }
+        ]
+    },
+
+    {
+        id: "undo",
+        title: "Undoing Mistakes & Temporary Saving",
+        description: "",
+        commands: [
+            {
+                command: "git restore <file>",
+                description: "Discards unstaged changes in a file."
+            },
+            {
+                command: "git restore --staged <file>",
+                description: "Unstages a file while keeping your edits."
+            },
+            {
+                command: "git reset --soft HEAD~1",
+                description: "Undoes the last commit but keeps changes staged."
+            },
+            {
+                command: "git reset --hard HEAD~1",
+                description: "Resets the last commit and discards associated changes."
+            },
+            {
+                command: "git stash",
+                description: "Temporarily saves uncommitted changes."
+            },
+            {
+                command: "git stash pop",
+                description: "Reapplies stashed changes and removes them from the stash."
+            }
+        ],
+        warning: "Warning: git reset --hard can permanently discard uncommitted work. Use it carefully."
+    }
+
+];
+
+
+// ======================================
+// LOAD DATA FROM LOCAL STORAGE
+// ======================================
+
+const STORAGE_KEY = "gitCheatSheetData";
+
+function loadData() {
+    try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+
+        if (saved) {
+            const parsed = JSON.parse(saved);
+
+            if (
+                Array.isArray(parsed) &&
+                parsed.every(section =>
+                    section &&
+                    typeof section.id === "string" &&
+                    typeof section.title === "string" &&
+                    Array.isArray(section.commands) &&
+                    section.commands.every(command =>
+                        command &&
+                        typeof command.command === "string" &&
+                        typeof command.description === "string"
+                    )
+                )
+            ) {
+                return parsed;
+            }
+        }
+    } catch (error) {
+        console.error("Unable to load saved data:", error);
+    }
+
+    return JSON.parse(JSON.stringify(defaultSections));
+}
+
+let sections = loadData();
+
+
+// ======================================
+// SAVE DATA
+// ======================================
+
+function saveData() {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(sections));
+
+        document.getElementById("saveStatus").textContent =
+            "✓ All changes saved automatically.";
+    } catch (error) {
+        console.error("Unable to save data:", error);
+
+        document.getElementById("saveStatus").textContent =
+            "Unable to save. Browser storage may be full.";
+    }
+}
+
+
+// ======================================
+// RENDER SECTIONS
+// ======================================
+
+function renderSections() {
+
+    const container = document.getElementById("cheatSheet");
+
+    container.replaceChildren();
+
+    sections.forEach((section, index) => {
+
+        const sectionElement = document.createElement("section");
+        sectionElement.className = "section";
+
+        // Section heading
+
+        const heading = document.createElement("div");
+        heading.className = "section-heading";
+
+        const title = document.createElement("h2");
+        title.textContent = `${index + 1}. ${section.title}`;
+
+        heading.appendChild(title);
+
+        // Delete section button
+
+        const deleteSection = document.createElement("button");
+
+        deleteSection.className = "delete-section";
+        deleteSection.type = "button";
+        deleteSection.textContent = "Delete";
+        deleteSection.title = "Delete this section";
+
+        deleteSection.addEventListener("click", () => {
+            removeSection(section.id);
+        });
+
+        heading.appendChild(deleteSection);
+        sectionElement.appendChild(heading);
+
+        // Section description
+
+        if (section.description) {
+            const description = document.createElement("p");
+            description.textContent = section.description;
+            sectionElement.appendChild(description);
+        }
+
+        // Commands
+
+        section.commands.forEach((item, commandIndex) => {
+
+            const commandDiv = document.createElement("div");
+            commandDiv.className = "command";
+
+            const code = document.createElement("code");
+            code.textContent = item.command;
+
+            const span = document.createElement("span");
+            span.textContent = item.description;
+
+            const deleteButton = document.createElement("button");
+
+            deleteButton.className = "delete-btn";
+            deleteButton.type = "button";
+            deleteButton.textContent = "×";
+            deleteButton.title = "Delete command";
+
+            deleteButton.addEventListener("click", () => {
+                removeCommand(section.id, commandIndex);
+            });
+
+            commandDiv.append(code, span, deleteButton);
+            sectionElement.appendChild(commandDiv);
+
+        });
+
+        // Empty section message
+
+        if (section.commands.length === 0) {
+            const empty = document.createElement("div");
+            empty.className = "empty-state";
+            empty.textContent = "No commands yet. Add one using the manager above.";
+            sectionElement.appendChild(empty);
+        }
+
+        // Warning
+
+        if (section.warning) {
+            const warning = document.createElement("div");
+            warning.className = "warning";
+            warning.textContent = section.warning;
+            sectionElement.appendChild(warning);
+        }
+
+        container.appendChild(sectionElement);
+
+    });
+
+    updateSectionDropdown();
+}
+
+
+// ======================================
+// UPDATE SECTION DROPDOWN
+// ======================================
+
+function updateSectionDropdown() {
+
+    const select = document.getElementById("sectionSelect");
+
+    select.replaceChildren();
+
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = "Choose a section";
+
+    select.appendChild(placeholder);
+
+    sections.forEach((section, index) => {
+
+        const option = document.createElement("option");
+
+        option.value = section.id;
+        option.textContent = `${index + 1}. ${section.title}`;
+
+        select.appendChild(option);
+
+    });
+
+}
+
+
+// ======================================
+// ADD NEW SECTION
+// ======================================
+
+document.getElementById("sectionForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const titleInput = document.getElementById("sectionTitle");
+
+    const title = titleInput.value.trim();
+
+    if (!title) return;
+
+    const newSection = {
+        id: crypto.randomUUID(),
+        title: title,
+        description: "",
+        commands: []
+    };
+
+    sections.push(newSection);
+
+    saveData();
+    renderSections();
+
+    // Clear form
+
+    titleInput.value = "";
+
+    // Automatically select the newly created section
+
+    document.getElementById("sectionSelect").value = newSection.id;
+
+});
+
+
+// ======================================
+// ADD NEW COMMAND
+// ======================================
+
+document.getElementById("commandForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const sectionId = document.getElementById("sectionSelect").value;
+
+    const commandInput = document.getElementById("commandInput");
+    const descriptionInput = document.getElementById("descriptionInput");
+
+    const command = commandInput.value.trim();
+    const description = descriptionInput.value.trim();
+
+    if (!sectionId || !command || !description) return;
+
+    const section = sections.find(s => s.id === sectionId);
+
+    if (!section) return;
+
+    section.commands.push({
+        command: command,
+        description: description
+    });
+
+    saveData();
+    renderSections();
+
+    // Keep selected section
+
+    document.getElementById("sectionSelect").value = sectionId;
+
+    // Clear inputs
+
+    commandInput.value = "";
+    descriptionInput.value = "";
+
+});
+
+
+// ======================================
+// DELETE SECTION
+// ======================================
+
+function removeSection(id) {
+
+    const section = sections.find(s => s.id === id);
+
+    if (!section) return;
+
+    const confirmed = confirm(
+        `Delete "${section.title}" and all its commands?`
+    );
+
+    if (!confirmed) return;
+
+    sections = sections.filter(s => s.id !== id);
+
+    saveData();
+    renderSections();
+
+}
+
+
+// ======================================
+// DELETE COMMAND
+// ======================================
+
+function removeCommand(sectionId, commandIndex) {
+
+    const section = sections.find(s => s.id === sectionId);
+
+    if (!section) return;
+
+    if (!confirm("Delete this command?")) return;
+
+    section.commands.splice(commandIndex, 1);
+
+    saveData();
+    renderSections();
+
+    document.getElementById("sectionSelect").value = sectionId;
+
+}
+
+
+// ======================================
+// RESET CHEAT SHEET
+// ======================================
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+
+    const confirmed = confirm(
+        "Are you sure? This will delete all your custom changes and restore the original cheat sheet."
+    );
+
+    if (!confirmed) return;
+
+    sections = JSON.parse(JSON.stringify(defaultSections));
+
+    saveData();
+    renderSections();
+
+});
+
+
+// ======================================
+// INITIALIZE
+// ======================================
+
+renderSections();
+
+</script>
+
+</body>
+</html>
